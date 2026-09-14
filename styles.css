@@ -35,3 +35,6 @@
 /* Center the empty cart message */
 .cart-empty{min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.cart-empty a{align-self:center}
 @media(max-width:560px){.cart-empty{min-height:280px}}
+/* Keep the empty cart title and message centered as one group */
+.cart-title{margin-bottom:34px}.cart-empty{min-height:0;padding:0}.cart-empty p{margin-bottom:16px}
+@media(max-width:560px){.cart-title{margin-bottom:30px}.cart-empty{min-height:0;padding:0}}
