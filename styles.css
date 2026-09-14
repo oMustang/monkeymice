@@ -38,3 +38,6 @@
 /* Keep the empty cart title and message centered as one group */
 .cart-title{margin-bottom:34px}.cart-empty{min-height:0;padding:0}.cart-empty p{margin-bottom:16px}
 @media(max-width:560px){.cart-title{margin-bottom:30px}.cart-empty{min-height:0;padding:0}}
+/* Equal spacing between empty-cart lines */
+.cart-panel{display:flex;flex-direction:column;gap:28px}.cart-title{margin:0}.cart-empty{gap:28px}.cart-empty p{margin:0}
+@media(max-width:560px){.cart-panel{gap:24px}.cart-title{margin:0}.cart-empty{gap:24px}}
