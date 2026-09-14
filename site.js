@@ -2,18 +2,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const menu = document.querySelector('[data-menu]');
   const nav = document.querySelector('[data-nav]');
   const cartKey = 'monkeymice-cart';
-  const hasItem = () => localStorage.getItem(cartKey) === 'marmoset';
+  const getCartQuantity = () => Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0);
+  const formatPrice = (quantity) => `$${(99 * quantity).toFixed(2)}`;
 
   const updateCart = () => {
-    const filled = hasItem();
+    const quantity = getCartQuantity();
+    const filled = quantity > 0;
     document.querySelectorAll('[data-cart-count]').forEach((count) => {
-      count.textContent = filled ? '1' : '0';
+      count.textContent = String(quantity);
       count.hidden = !filled;
     });
     const emptyState = document.querySelector('[data-cart-empty]');
     const filledState = document.querySelector('[data-cart-filled]');
     if (emptyState) emptyState.hidden = filled;
     if (filledState) filledState.hidden = !filled;
+    if (filledState) {
+      filledState.querySelector('[data-quantity-value]').textContent = String(quantity);
+      filledState.querySelector('[data-line-total]').textContent = formatPrice(quantity);
+      filledState.querySelector('[data-subtotal]').textContent = formatPrice(quantity);
+    }
   };
 
   menu?.addEventListener('click', () => {
@@ -21,8 +28,28 @@ document.addEventListener('DOMContentLoaded', () => {
     menu.setAttribute('aria-expanded', String(Boolean(open)));
   });
 
-  document.querySelector('[data-add-cart]')?.addEventListener('click', () => {
-    localStorage.setItem(cartKey, 'marmoset');
+  document.querySelectorAll('.quantity-selector').forEach((selector) => {
+    selector.querySelectorAll('[data-qty-change]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const change = Number(button.dataset.qtyChange);
+        const value = selector.querySelector('[data-quantity-value]');
+        const onCartPage = Boolean(selector.closest('[data-cart-filled]'));
+        const current = onCartPage ? getCartQuantity() : Number.parseInt(value.textContent, 10);
+        const next = Math.min(10, Math.max(1, current + change));
+        if (onCartPage) {
+          localStorage.setItem(cartKey, String(next));
+          updateCart();
+        } else {
+          value.textContent = String(next);
+        }
+      });
+    });
+  });
+
+  document.querySelector('[data-add-cart]')?.addEventListener('click', (event) => {
+    const selector = event.currentTarget.parentElement.querySelector('.quantity-selector');
+    const quantity = Number.parseInt(selector?.querySelector('[data-quantity-value]')?.textContent || '1', 10);
+    localStorage.setItem(cartKey, String(quantity));
     window.location.href = 'cart.html';
   });
 
