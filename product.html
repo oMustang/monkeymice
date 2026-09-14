@@ -10,62 +10,40 @@
 <body>
   <header class="site-header"><a class="brand" href="index.html" aria-label="Monkeymice home"><svg class="monkey-logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 13C8 8 3 14 5 21c1 4 4 6 7 6m20-14c8-5 13 1 11 8-1 4-4 6-7 6M14 17c1-7 19-7 20 0l2 12c1 9-6 15-12 15S11 38 12 29l2-12Z"/><path d="M17 29c2-4 12-4 14 0 2 6-2 10-7 10s-9-4-7-10Zm1-7h.01M30 22h.01M21 32c2 1 4 1 6 0"/></svg><span>monkeymice</span></a><nav class="nav-links" data-nav><a class="active" href="products.html">products</a><a href="socials.html">socials</a><a href="support.html">support</a></nav><div class="nav-actions"><a class="icon-link" href="account.html" aria-label="Customer signup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20c.4-4.1 2.6-6.2 6.5-6.2s6.1 2.1 6.5 6.2"/></svg></a><a class="icon-link cart-link" href="cart.html" aria-label="Shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2h9.9l2-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg><span class="cart-count" data-cart-count hidden>0</span></a><button class="menu" data-menu aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button></div></header>
 
-  <main class="product-page">
-    <section class="product-stage">
-      <div class="product-visual">
+  <main class="product-detail-page">
+    <section class="product-detail-card">
+      <div class="product-detail-image">
         <img src="assets/MarmosetBlack1.png" alt="Black Marmoset fingertip mouse">
-        <div class="gallery-count">01 / 04</div>
       </div>
-      <div class="product-summary" id="buy">
-        <p class="product-kicker">Marmoset / Black</p>
-        <p class="product-name">Marmoset</p>
-        <p class="product-deck">A purpose-built fingertip mouse under 26 grams.</p>
+      <div class="product-detail-info" id="buy">
+        <div class="product-detail-heading">
+          <p class="product-name">Marmoset</p>
+          <span>Under 26g</span>
+        </div>
         <div class="price-stock"><strong>$99.00</strong><span>Coming soon</span></div>
         <div class="quantity-row"><span>Quantity</span><div class="quantity-selector" aria-label="Quantity"><button type="button" data-qty-change="-1" aria-label="Decrease quantity">−</button><span data-quantity-value>1</span><button type="button" data-qty-change="1" aria-label="Increase quantity">+</button></div></div>
         <button class="buy-button" data-add-cart>Add to cart <span>→</span></button>
-        <p class="microcopy">Free US shipping · International at cost</p>
 
-        <div class="component-list" id="components">
+        <div class="product-specifications">
           <details>
-            <summary><span><small>01</small>Shape & shell</span><i></i></summary>
-            <div class="detail-copy"><p>A fingertip-first form with an exposed, mass-efficient structure. Final material and surface notes will be added here.</p><dl><div><dt>Style</dt><dd>Fingertip</dd></div><div><dt>Weight</dt><dd>Under 26 g</dd></div></dl></div>
-          </details>
-          <details>
-            <summary><span><small>02</small>Sensor</span><i></i></summary>
-            <div class="detail-copy"><p>A modern flagship tracking platform tuned for precise, immediate input. Calibration details and lift-off settings are forthcoming.</p><dl><div><dt>Model</dt><dd>PAW3950</dd></div><div><dt>Range</dt><dd>100–26,000 DPI</dd></div></dl></div>
-          </details>
-          <details>
-            <summary><span><small>03</small>Processor & wireless</span><i></i></summary>
-            <div class="detail-copy"><p>The proven R1 Pro electronics platform handles wireless communication and responsive input with efficient power management.</p><dl><div><dt>MCU</dt><dd>Nordic nRF52840</dd></div><div><dt>Platform</dt><dd>R1 Pro</dd></div></dl></div>
-          </details>
-          <details>
-            <summary><span><small>04</small>Polling</span><i></i></summary>
-            <div class="detail-copy"><p>Selectable report rates let you balance maximum responsiveness with practical battery use. Final mode guidance will live here.</p><dl><div><dt>Maximum</dt><dd>4,000 Hz</dd></div><div><dt>Connection</dt><dd>Wireless</dd></div></dl></div>
-          </details>
-          <details>
-            <summary><span><small>05</small>Main switches</span><i></i></summary>
-            <div class="detail-copy"><p>Light, defined mechanical clicks selected for clear feedback. Force curves and durability figures will be added before launch.</p><dl><div><dt>Switch</dt><dd>Huano Ice Berry</dd></div><div><dt>Variant</dt><dd>Pink Dot</dd></div></dl></div>
-          </details>
-          <details>
-            <summary><span><small>06</small>Scroll system</span><i></i></summary>
-            <div class="detail-copy"><p>A compact flagship encoder gives each scroll step a controlled, tactile feel. Wheel material and dimensions are still being finalized.</p><dl><div><dt>Encoder</dt><dd>F-Switch E10</dd></div><div><dt>Grade</dt><dd>Flagship</dd></div></dl></div>
-          </details>
-          <details>
-            <summary><span><small>07</small>In the box</span><i></i></summary>
-            <div class="detail-copy"><p>Packaging and included accessories are in development. The final list will appear here before orders open.</p></div>
+            <summary><span>Specifications</span><i></i></summary>
+            <dl>
+              <div><dt>Weight</dt><dd>Under 26g</dd></div>
+              <div><dt>Sensor</dt><dd>PAW3950</dd></div>
+              <div><dt>MCU</dt><dd>Nordic nRF52840</dd></div>
+              <div><dt>Polling rate</dt><dd>4,000 Hz</dd></div>
+              <div><dt>DPI range</dt><dd>100–26,000 · 50 DPI steps</dd></div>
+              <div><dt>Switch</dt><dd>Huano Ice Berry Pink Dot</dd></div>
+              <div><dt>Scroll wheel</dt><dd>F-Switch E10 Flagship</dd></div>
+              <div><dt>Electronics</dt><dd>R1 Pro</dd></div>
+            </dl>
           </details>
         </div>
       </div>
     </section>
-
-    <section class="gallery-row" aria-label="Product gallery">
-      <figure><img src="assets/MarmosetBlack2.png" alt="Marmoset rear view"><figcaption>Rear / 02</figcaption></figure>
-      <figure><img src="assets/MarmosetBlack3.png" alt="Marmoset side view"><figcaption>Profile / 03</figcaption></figure>
-      <figure><img src="assets/MarmosetBlack4.png" alt="Marmoset alternate view"><figcaption>Structure / 04</figcaption></figure>
-    </section>
   </main>
 
-  <footer class="site-footer"><span>© 2026 Monkey Mice</span><div><a href="socials.html">Social</a><a href="faq.html">FAQ</a><a href="support.html">Support</a></div></footer>
+  <footer class="site-footer"><span>© 2026 Monkey Mice</span><div><a href="faq.html">FAQ</a></div></footer>
   <script src="site.js"></script>
 </body>
 </html>
