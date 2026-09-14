@@ -50,3 +50,21 @@
 /* Centered, consistent social placards */
 .social-placard-page{display:grid;place-items:center;padding:40px 32px}.placard-header>a{padding:0;line-height:1}.placard-header>a svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.x-preview{background:#181818}.discord-preview{background:#5865f2}.social-placard-grid{align-content:center;justify-content:center}.profile-preview{height:320px}
 @media(max-width:800px){.social-placard-page{display:block;padding:30px 18px 60px}.profile-preview{height:280px}}
+
+/* Pulsar-style product catalog and persistent lower bar */
+:root{--footer:72px}
+body{padding-bottom:var(--footer)}
+.site-footer{position:fixed;z-index:30;left:0;right:0;bottom:0;height:var(--footer);padding:0 32px;background:rgba(245,245,242,.97);backdrop-filter:blur(10px)}
+.catalog-page{min-height:calc(100svh - var(--header) - var(--footer));padding:48px 32px;display:grid;place-items:center}
+.catalog-card{width:min(500px,100%)}
+.catalog-card-image{position:relative;aspect-ratio:1/1;background:var(--field);overflow:hidden}
+.catalog-card-image>a{position:absolute;inset:0;display:grid;place-items:center}
+.catalog-card-image img{width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s ease}
+.catalog-card-image:hover img{transform:scale(1.025)}
+.catalog-weight{position:absolute;z-index:2;top:18px;right:18px;color:var(--muted);font-size:17px;font-weight:500;letter-spacing:-.025em}
+.catalog-add{position:absolute;z-index:3;right:16px;bottom:16px;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.92);color:var(--muted);transition:border-color .15s,color .15s,background .15s}
+.catalog-add:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+.catalog-add svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.catalog-card-name{display:block;padding-top:15px;font-size:18px;font-weight:500;letter-spacing:-.025em}
+@media(max-width:850px){:root{--footer:64px}.site-footer{height:var(--footer);padding:0 18px;flex-direction:row;align-items:center}.catalog-page{padding:28px 18px}.catalog-card{width:min(440px,100%)}.catalog-weight{top:14px;right:14px;font-size:15px}.catalog-add{right:13px;bottom:13px}}
+@media(max-width:480px){.site-footer>span{font-size:9px}.site-footer div{gap:12px}.catalog-card-name{font-size:17px}}
