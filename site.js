@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filledState) filledState.hidden = !filled;
     if (filledState) {
       filledState.querySelector('[data-quantity-value]').textContent = String(quantity);
-      filledState.querySelector('[data-line-total]').textContent = formatPrice(quantity);
+      filledState.querySelector('[data-line-quantity]').textContent = String(quantity);
       filledState.querySelector('[data-subtotal]').textContent = formatPrice(quantity);
     }
   };
