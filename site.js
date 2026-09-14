@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const menu = document.querySelector('[data-menu]');
   const nav = document.querySelector('[data-nav]');
   const cartKey = 'monkeymice-cart';
-  const getCartQuantity = () => Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0);
+  const getCartQuantity = () => Math.min(99, Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0));
   const formatPrice = (quantity) => `$${(99 * quantity).toFixed(2)}`;
 
   const updateCart = () => {
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const value = selector.querySelector('[data-quantity-value]');
         const onCartPage = Boolean(selector.closest('[data-cart-filled]'));
         const current = onCartPage ? getCartQuantity() : Number.parseInt(value.textContent, 10);
-        const next = Math.min(10, Math.max(1, current + change));
+        const next = Math.min(99, Math.max(1, current + change));
         if (onCartPage) {
           localStorage.setItem(cartKey, String(next));
           updateCart();
