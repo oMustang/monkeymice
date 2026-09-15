@@ -2,8 +2,122 @@ document.addEventListener('DOMContentLoaded', () => {
   const menu = document.querySelector('[data-menu]');
   const nav = document.querySelector('[data-nav]');
   const cartKey = 'monkeymice-cart';
+  const currencyKey = 'monkeymice-currency';
+  const currencyRatesKey = 'monkeymice-currency-rates';
+  const currencies = {
+    USD: { symbol: '$', flag: '🇺🇸', locale: 'en-US', rate: 1 },
+    EUR: { symbol: '€', flag: '🇪🇺', locale: 'de-DE', rate: 0.86 },
+    GBP: { symbol: '£', flag: '🇬🇧', locale: 'en-GB', rate: 0.74 },
+    CAD: { symbol: 'CA$', flag: '🇨🇦', locale: 'en-CA', rate: 1.37 },
+    AUD: { symbol: 'A$', flag: '🇦🇺', locale: 'en-AU', rate: 1.52 },
+    JPY: { symbol: '¥', flag: '🇯🇵', locale: 'ja-JP', rate: 147 }
+  };
+  let selectedCurrency = currencies[localStorage.getItem(currencyKey)] ? localStorage.getItem(currencyKey) : 'USD';
   const getCartQuantity = () => Math.min(99, Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0));
-  const formatPrice = (quantity) => `$${(99 * quantity).toFixed(2)}`;
+  const formatMoney = (usdAmount, compact = false) => {
+    const currency = currencies[selectedCurrency];
+    const amount = usdAmount * currency.rate;
+    return new Intl.NumberFormat(currency.locale, {
+      style: 'currency',
+      currency: selectedCurrency,
+      minimumFractionDigits: selectedCurrency === 'JPY' || compact ? 0 : 2,
+      maximumFractionDigits: selectedCurrency === 'JPY' || compact ? 0 : 2
+    }).format(amount);
+  };
+  const formatPrice = (quantity) => formatMoney(99 * quantity);
+
+  const applyCurrency = () => {
+    document.querySelectorAll('[data-price-usd]').forEach((price) => {
+      price.textContent = formatMoney(Number(price.dataset.priceUsd), price.dataset.priceCompact === 'true');
+    });
+    const subtotal = document.querySelector('[data-subtotal]');
+    if (subtotal) subtotal.textContent = formatPrice(getCartQuantity() || 1);
+    const trigger = document.querySelector('[data-currency-trigger]');
+    if (trigger) {
+      const currency = currencies[selectedCurrency];
+      trigger.querySelector('[data-currency-flag]').textContent = currency.flag;
+      trigger.querySelector('[data-currency-label]').textContent = `${selectedCurrency} | ${currency.symbol}`;
+    }
+    document.querySelectorAll('[data-currency-option]').forEach((option) => {
+      option.classList.toggle('active', option.dataset.currencyOption === selectedCurrency);
+      option.setAttribute('aria-selected', String(option.dataset.currencyOption === selectedCurrency));
+    });
+  };
+
+  const setupCurrencySelector = () => {
+    const actions = document.querySelector('.nav-actions');
+    if (!actions) return;
+    const selector = document.createElement('div');
+    selector.className = 'currency-selector';
+    selector.innerHTML = `
+      <button class="currency-trigger" type="button" data-currency-trigger aria-label="Choose display currency" aria-haspopup="listbox" aria-expanded="false">
+        <span class="currency-flag" data-currency-flag aria-hidden="true"></span>
+        <span data-currency-label></span>
+        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+      </button>
+      <div class="currency-menu" role="listbox" aria-label="Display currency" hidden>
+        ${Object.entries(currencies).map(([code, currency]) => `
+          <button type="button" role="option" data-currency-option="${code}">
+            <span class="currency-flag" aria-hidden="true">${currency.flag}</span>
+            <span>${code}</span><small>${currency.symbol}</small>
+          </button>`).join('')}
+        <p>Final total is confirmed at checkout.</p>
+      </div>`;
+    actions.prepend(selector);
+    const trigger = selector.querySelector('[data-currency-trigger]');
+    const menu = selector.querySelector('.currency-menu');
+    const close = () => {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    };
+    trigger.addEventListener('click', () => {
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+    selector.querySelectorAll('[data-currency-option]').forEach((option) => {
+      option.addEventListener('click', () => {
+        selectedCurrency = option.dataset.currencyOption;
+        localStorage.setItem(currencyKey, selectedCurrency);
+        applyCurrency();
+        close();
+      });
+    });
+    document.addEventListener('click', (event) => {
+      if (!selector.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+    applyCurrency();
+  };
+
+  const refreshCurrencyRates = async () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(currencyRatesKey) || 'null');
+      const twelveHours = 12 * 60 * 60 * 1000;
+      if (cached?.rates && Date.now() - cached.savedAt < twelveHours) {
+        Object.entries(cached.rates).forEach(([code, rate]) => {
+          if (currencies[code] && Number.isFinite(rate)) currencies[code].rate = rate;
+        });
+        applyCurrency();
+        return;
+      }
+      const response = await fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,CAD,AUD,JPY');
+      if (!response.ok) throw new Error('Currency service unavailable');
+      const data = await response.json();
+      Object.entries(data.rates || {}).forEach(([code, rate]) => {
+        if (currencies[code] && Number.isFinite(rate)) currencies[code].rate = rate;
+      });
+      localStorage.setItem(currencyRatesKey, JSON.stringify({ savedAt: Date.now(), rates: data.rates }));
+      applyCurrency();
+    } catch (_) {
+      applyCurrency();
+    }
+  };
+
+  setupCurrencySelector();
+  refreshCurrencyRates();
 
   const productLink = nav?.querySelector('a[href="products.html"]');
   if (productLink) {
@@ -58,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
       filledState.querySelector('[data-line-quantity]').textContent = String(quantity);
       filledState.querySelector('[data-subtotal]').textContent = formatPrice(quantity);
     }
+    applyCurrency();
   };
 
   menu?.addEventListener('click', () => {
