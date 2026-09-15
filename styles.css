@@ -114,7 +114,7 @@ body{padding-bottom:var(--footer)}
 .mega-product-add:hover{border-color:var(--ink);color:var(--ink)}
 .mega-product-add svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .mega-product-coming{color:var(--muted)}
-.speak-no-evil{width:34%;max-width:150px;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.see-no-evil{width:38%;max-width:165px;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .catalog-grid{width:min(1000px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .catalog-grid .catalog-card{width:100%}
 .catalog-coming-image{display:grid;place-items:center}
