@@ -146,7 +146,7 @@ body{padding-bottom:var(--footer)}
 .currency-trigger{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ink);font-size:12px;font-weight:500;white-space:nowrap}
 .currency-trigger:hover,.currency-trigger[aria-expanded="true"]{border-color:#777a77}
 .currency-trigger svg{width:9px;height:6px;margin-left:1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.currency-flag{width:25px;height:25px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:17px;line-height:1}
+.currency-flag{width:25px;height:25px;display:block;flex:0 0 auto;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:#fff;object-fit:cover}
 .currency-menu{position:absolute;z-index:50;top:calc(100% + 12px);right:0;width:190px;padding:7px;border:1px solid var(--line);background:var(--paper);box-shadow:0 16px 30px rgba(17,17,15,.08)}
 .currency-menu button{width:100%;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:7px;border:0;background:transparent;color:var(--muted);text-align:left;font-size:12px}
 .currency-menu button:hover,.currency-menu button.active{background:var(--field);color:var(--ink)}
