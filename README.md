@@ -8,7 +8,7 @@ The current direction is intentionally sparse: an empty home hero reserved for a
 
 - `index.html` — blank interactive hero reservation and minimal product story
 - Header product dropdown — product selection without a separate catalog page
-- `product.html` — product gallery, component accordions, and Shopify Buy Button placeholder
+- `marmoset.html` — Marmoset product gallery and Shopify Buy Button placeholder
 - `account.html` — Shopify customer-list signup placeholder
 - `cart.html` — empty/filled cart states and checkout placeholder
 - `faq.html` — shipping, returns, issue coverage, and hardware FAQ
