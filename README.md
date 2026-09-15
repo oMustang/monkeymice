@@ -7,7 +7,7 @@ The current direction is intentionally sparse: an empty home hero reserved for a
 ## Pages
 
 - `index.html` — blank interactive hero reservation and minimal product story
-- `products.html` — minimal product catalog
+- Header product dropdown — product selection without a separate catalog page
 - `product.html` — product gallery, component accordions, and Shopify Buy Button placeholder
 - `account.html` — Shopify customer-list signup placeholder
 - `cart.html` — empty/filled cart states and checkout placeholder
