@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     au: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#012169"/><path stroke="#fff" stroke-width="3" d="m0 0 15 12M15 0 0 12"/><path stroke="#c8102e" stroke-width="1.4" d="m0 0 15 12M15 0 0 12"/><path stroke="#fff" stroke-width="4" d="M7.5 0v12M0 6h15"/><path stroke="#c8102e" stroke-width="2" d="M7.5 0v12M0 6h15"/><g fill="#fff"><circle cx="22" cy="9" r="1.5"/><circle cx="26" cy="16" r="1.2"/><circle cx="20" cy="20" r="1.2"/><circle cx="25" cy="25" r="1.3"/><circle cx="12" cy="23" r="1.6"/></g></svg>`,
     jp: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#fff"/><circle cx="16" cy="16" r="8" fill="#bc002d"/></svg>`
   };
-  const flagDataUrl = (flag) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(flagSvgs[flag])}`;
+  const flagDataUrl = (flag) => `assets/currency-flags/${flag}.svg?v=provided-1`;
   let selectedCurrency = currencies[localStorage.getItem(currencyKey)] ? localStorage.getItem(currencyKey) : 'USD';
   const getCartQuantity = () => Math.min(99, Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0));
   const formatMoney = (usdAmount, compact = false) => {
