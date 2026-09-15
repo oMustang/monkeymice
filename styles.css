@@ -140,3 +140,17 @@ body{padding-bottom:var(--footer)}
 .home-overview-link{width:220px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(--blue);color:#fff;font-size:14px}
 .home-overview-link:hover{background:#064ee4}
 @media(max-width:600px){.home-overview{padding:64px 0 82px}.home-overview-name{font-size:26px}.home-overview-copy{margin-bottom:38px;font-size:14px}.home-overview-specs{grid-template-columns:repeat(2,1fr);gap:28px 20px;margin-bottom:42px}}
+
+/* Currency selector */
+.currency-selector{position:relative}
+.currency-trigger{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ink);font-size:12px;font-weight:500;white-space:nowrap}
+.currency-trigger:hover,.currency-trigger[aria-expanded="true"]{border-color:#777a77}
+.currency-trigger svg{width:9px;height:6px;margin-left:1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.currency-flag{width:25px;height:25px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:17px;line-height:1}
+.currency-menu{position:absolute;z-index:50;top:calc(100% + 12px);right:0;width:190px;padding:7px;border:1px solid var(--line);background:var(--paper);box-shadow:0 16px 30px rgba(17,17,15,.08)}
+.currency-menu button{width:100%;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:7px;border:0;background:transparent;color:var(--muted);text-align:left;font-size:12px}
+.currency-menu button:hover,.currency-menu button.active{background:var(--field);color:var(--ink)}
+.currency-menu button .currency-flag{width:25px;height:25px}
+.currency-menu small{color:var(--muted);font-size:11px}
+.currency-menu p{margin:6px 7px 4px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:9px;line-height:1.4}
+@media(max-width:560px){.currency-trigger{height:34px;gap:6px;padding-right:8px;font-size:10px}.currency-flag{width:22px;height:22px;font-size:15px}.currency-trigger svg{display:none}.currency-menu{right:-72px}}
