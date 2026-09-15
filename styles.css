@@ -154,3 +154,8 @@ body{padding-bottom:var(--footer)}
 .currency-menu small{color:var(--muted);font-size:11px}
 .currency-menu p{margin:6px 7px 4px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:9px;line-height:1.4}
 @media(max-width:560px){.currency-trigger{height:34px;gap:6px;padding-right:8px;font-size:10px}.currency-flag{width:22px;height:22px;font-size:15px}.currency-trigger svg{display:none}.currency-menu{right:-72px}}
+
+/* Products is a disclosure control, never a navigation fallback. */
+.nav-product-menu>button{height:100%;display:flex;align-items:center;border:0;background:none;padding:0;color:var(--muted);font-weight:inherit}
+.nav-product-menu>button:hover,.nav-product-menu>button.active,.nav-product-menu>button[aria-expanded="true"]{color:var(--ink)}
+@media(max-width:850px){.nav-product-menu>button{height:auto;display:block;text-align:left}}
