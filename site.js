@@ -30,7 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="mega-product-image">
               <svg class="speak-no-evil" viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M16 13C8 8 3 14 5 21c1 4 4 6 7 6m20-14c8-5 13 1 11 8-1 4-4 6-7 6M14 17c1-7 19-7 20 0l2 12c1 9-6 15-12 15S11 38 12 29l2-12Z"/>
-                <path d="M18 22h.01M30 22h.01M16 31c5-4 11-4 16 0M12 35c3-4 6-6 9-6m15 6c-3-4-6-6-9-6M13 35l7 4m15-4-7 4"/>
+                <path d="M18 22h.01M30 22h.01"/>
+                <path d="M7 40c1-7 2-13 5-16 1-1 3 0 3 2v5l4-6c1-2 4-1 3 2l-3 7c2-1 4-2 6-2v10c-6 2-12 2-18-2Zm34 0c-1-7-2-13-5-16-1-1-3 0-3 2v5l-4-6c-1-2-4-1-3 2l3 7c-2-1-4-2-6-2v10c6 2 12 2 18-2Z"/>
+                <path d="M10 34c4 0 8 1 12 4m16-4c-4 0-8 1-12 4"/>
               </svg>
             </div>
             <div class="mega-product-name">Coming soon</div>
