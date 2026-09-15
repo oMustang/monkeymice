@@ -128,15 +128,17 @@ document.addEventListener('DOMContentLoaded', () => {
   setupCurrencySelector();
   refreshCurrencyRates();
 
-  const productLink = nav?.querySelector('a[href="products.html"]');
+  const productLink = nav?.querySelector('[data-products-trigger]');
   if (productLink) {
     const productMenu = document.createElement('div');
     productMenu.className = 'nav-product-menu';
     productLink.setAttribute('aria-haspopup', 'true');
+    productLink.setAttribute('aria-expanded', 'false');
+    productLink.setAttribute('aria-controls', 'product-menu');
     productLink.parentNode.insertBefore(productMenu, productLink);
     productMenu.appendChild(productLink);
     productMenu.insertAdjacentHTML('beforeend', `
-      <div class="product-mega-dropdown">
+      <div class="product-mega-dropdown" id="product-menu">
         <div class="product-mega-grid" aria-label="Products">
           <article class="mega-product-card">
             <a class="mega-card-link" href="product.html" aria-label="View Marmoset mouse"></a>
@@ -163,6 +165,30 @@ document.addEventListener('DOMContentLoaded', () => {
           </article>
         </div>
       </div>`);
+
+    const closeProductMenu = () => {
+      productMenu.classList.remove('open');
+      productLink.setAttribute('aria-expanded', 'false');
+    };
+
+    productLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const open = productMenu.classList.toggle('open');
+      productLink.setAttribute('aria-expanded', String(open));
+    });
+
+    productMenu.querySelector('.product-mega-dropdown')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+    });
+
+    document.addEventListener('click', closeProductMenu);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && productMenu.classList.contains('open')) {
+        closeProductMenu();
+        productLink.focus();
+      }
+    });
   }
 
   const updateCart = () => {
