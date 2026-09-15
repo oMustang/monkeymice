@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="product-mega-dropdown" id="product-menu">
         <div class="product-mega-grid" aria-label="Products">
           <article class="mega-product-card">
-            <a class="mega-card-link" href="product.html" aria-label="View Marmoset mouse"></a>
+            <a class="mega-card-link" href="marmoset.html" aria-label="View Marmoset mouse"></a>
             <div class="mega-product-image">
               <img src="assets/MarmosetBlack1.png" alt="Marmoset fingertip mouse">
               <span>26g</span>
