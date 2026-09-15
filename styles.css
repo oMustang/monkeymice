@@ -159,3 +159,7 @@ body{padding-bottom:var(--footer)}
 .nav-product-menu>button{height:100%;display:flex;align-items:center;border:0;background:none;padding:0;color:var(--muted);font-weight:inherit}
 .nav-product-menu>button:hover,.nav-product-menu>button.active,.nav-product-menu>button[aria-expanded="true"]{color:var(--ink)}
 @media(max-width:850px){.nav-product-menu>button{height:auto;display:block;text-align:left}}
+
+/* Balanced spacing around the email signup field. */
+.account-form output:empty{display:none}
+.signup-panel .signup-copy{width:100%;max-width:100%;margin:36px auto 0;text-align:center}
