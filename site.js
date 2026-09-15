@@ -5,12 +5,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const currencyKey = 'monkeymice-currency';
   const currencyRatesKey = 'monkeymice-currency-rates';
   const currencies = {
-    USD: { symbol: '$', flag: '🇺🇸', locale: 'en-US', rate: 1 },
-    EUR: { symbol: '€', flag: '🇪🇺', locale: 'de-DE', rate: 0.86 },
-    GBP: { symbol: '£', flag: '🇬🇧', locale: 'en-GB', rate: 0.74 },
-    CAD: { symbol: 'CA$', flag: '🇨🇦', locale: 'en-CA', rate: 1.37 },
-    AUD: { symbol: 'A$', flag: '🇦🇺', locale: 'en-AU', rate: 1.52 },
-    JPY: { symbol: '¥', flag: '🇯🇵', locale: 'ja-JP', rate: 147 }
+    USD: { symbol: '$', flag: 'us', locale: 'en-US', rate: 1 },
+    EUR: { symbol: '€', flag: 'eu', locale: 'de-DE', rate: 0.86 },
+    GBP: { symbol: '£', flag: 'gb', locale: 'en-GB', rate: 0.74 },
+    CAD: { symbol: 'CA$', flag: 'ca', locale: 'en-CA', rate: 1.37 },
+    AUD: { symbol: 'A$', flag: 'au', locale: 'en-AU', rate: 1.52 },
+    JPY: { symbol: '¥', flag: 'jp', locale: 'ja-JP', rate: 147 }
   };
   let selectedCurrency = currencies[localStorage.getItem(currencyKey)] ? localStorage.getItem(currencyKey) : 'USD';
   const getCartQuantity = () => Math.min(99, Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0));
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const trigger = document.querySelector('[data-currency-trigger]');
     if (trigger) {
       const currency = currencies[selectedCurrency];
-      trigger.querySelector('[data-currency-flag]').textContent = currency.flag;
+      trigger.querySelector('[data-currency-flag]').src = `assets/flags/${currency.flag}.svg`;
       trigger.querySelector('[data-currency-label]').textContent = `${selectedCurrency} | ${currency.symbol}`;
     }
     document.querySelectorAll('[data-currency-option]').forEach((option) => {
@@ -51,14 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
     selector.className = 'currency-selector';
     selector.innerHTML = `
       <button class="currency-trigger" type="button" data-currency-trigger aria-label="Choose display currency" aria-haspopup="listbox" aria-expanded="false">
-        <span class="currency-flag" data-currency-flag aria-hidden="true"></span>
+        <img class="currency-flag" data-currency-flag src="assets/flags/us.svg" alt="">
         <span data-currency-label></span>
         <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
       </button>
       <div class="currency-menu" role="listbox" aria-label="Display currency" hidden>
         ${Object.entries(currencies).map(([code, currency]) => `
           <button type="button" role="option" data-currency-option="${code}">
-            <span class="currency-flag" aria-hidden="true">${currency.flag}</span>
+            <img class="currency-flag" src="assets/flags/${currency.flag}.svg" alt="">
             <span>${code}</span><small>${currency.symbol}</small>
           </button>`).join('')}
         <p>Final total is confirmed at checkout.</p>
