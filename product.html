@@ -12,32 +12,28 @@
 
   <main class="product-detail-page">
     <section class="product-detail-card">
-      <div class="product-detail-image">
-        <img src="assets/MarmosetBlack1.png" alt="Black Marmoset fingertip mouse">
+      <div class="product-gallery">
+        <div class="product-detail-image">
+          <img src="assets/MarmosetBlack1.png" alt="Black Marmoset fingertip mouse, front view" data-product-main-image>
+        </div>
+        <div class="product-thumbnails" aria-label="Marmoset product images">
+          <button class="active" type="button" data-product-image="assets/MarmosetBlack1.png" data-product-alt="Black Marmoset fingertip mouse, front view" aria-label="Show front view" aria-current="true"><img src="assets/MarmosetBlack1.png" alt=""></button>
+          <button type="button" data-product-image="assets/MarmosetBlack2.png" data-product-alt="Black Marmoset fingertip mouse, rear view" aria-label="Show rear view"><img src="assets/MarmosetBlack2.png" alt=""></button>
+          <button type="button" data-product-image="assets/MarmosetBlack3.png" data-product-alt="Black Marmoset fingertip mouse, side view" aria-label="Show side view"><img src="assets/MarmosetBlack3.png" alt=""></button>
+          <button type="button" data-product-image="assets/MarmosetBlack4.png" data-product-alt="Black Marmoset fingertip mouse, alternate view" aria-label="Show alternate view"><img src="assets/MarmosetBlack4.png" alt=""></button>
+        </div>
       </div>
       <div class="product-detail-info" id="buy">
-        <div class="product-detail-heading">
-          <p class="product-name">Marmoset</p>
-          <span>Under 26g</span>
-        </div>
-        <div class="price-stock"><strong>$99.00</strong><span>Coming soon</span></div>
-        <div class="quantity-row"><span>Quantity</span><div class="quantity-selector" aria-label="Quantity"><button type="button" data-qty-change="-1" aria-label="Decrease quantity">−</button><span data-quantity-value>1</span><button type="button" data-qty-change="1" aria-label="Increase quantity">+</button></div></div>
+        <p class="product-name">Marmoset</p>
+        <p class="product-detail-price">$99.00</p>
+        <div class="product-quantity"><span>Quantity:</span><div class="quantity-selector" aria-label="Quantity"><button type="button" data-qty-change="-1" aria-label="Decrease quantity">−</button><span data-quantity-value>1</span><button type="button" data-qty-change="1" aria-label="Increase quantity">+</button></div></div>
         <button class="buy-button" data-add-cart>Add to cart <span>→</span></button>
 
-        <div class="product-specifications">
-          <details>
-            <summary><span>Specifications</span><i></i></summary>
-            <dl>
-              <div><dt>Weight</dt><dd>Under 26g</dd></div>
-              <div><dt>Sensor</dt><dd>PAW3950</dd></div>
-              <div><dt>MCU</dt><dd>Nordic nRF52840</dd></div>
-              <div><dt>Polling rate</dt><dd>4,000 Hz</dd></div>
-              <div><dt>DPI range</dt><dd>100–26,000 · 50 DPI steps</dd></div>
-              <div><dt>Switch</dt><dd>Huano Ice Berry Pink Dot</dd></div>
-              <div><dt>Scroll wheel</dt><dd>F-Switch E10 Flagship</dd></div>
-              <div><dt>Electronics</dt><dd>R1 Pro</dd></div>
-            </dl>
-          </details>
+        <div class="product-copy">
+          <p>Marmoset uses the same PCB and electronic platform as the VXE R1 Pro.</p>
+          <p>Powered by a PAW3950 sensor and Nordic nRF52840 MCU.</p>
+          <p>Supports polling rates up to 4,000 Hz and a DPI range of 100–26,000 in 50 DPI steps.</p>
+          <p>Huano Ice Berry Pink Dot main switches and an F-Switch E10 Flagship scroll-wheel encoder.</p>
         </div>
       </div>
     </section>
