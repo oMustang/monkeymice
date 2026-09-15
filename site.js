@@ -5,6 +5,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const getCartQuantity = () => Math.min(99, Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0));
   const formatPrice = (quantity) => `$${(99 * quantity).toFixed(2)}`;
 
+  const productLink = nav?.querySelector('a[href="products.html"]');
+  if (productLink) {
+    const productMenu = document.createElement('div');
+    productMenu.className = 'nav-product-menu';
+    productLink.setAttribute('aria-haspopup', 'true');
+    productLink.parentNode.insertBefore(productMenu, productLink);
+    productMenu.appendChild(productLink);
+    productMenu.insertAdjacentHTML('beforeend', `
+      <div class="product-mega-dropdown">
+        <div class="product-mega-grid" aria-label="Products">
+          <article class="mega-product-card">
+            <a class="mega-card-link" href="product.html" aria-label="View Marmoset mouse"></a>
+            <div class="mega-product-image">
+              <img src="assets/MarmosetBlack1.png" alt="Marmoset fingertip mouse">
+              <span>26g</span>
+            </div>
+            <div class="mega-product-name">Marmoset</div>
+            <button class="mega-product-add" type="button" data-add-cart aria-label="Add Marmoset to cart">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l1 12H6L7 8Z"/><path d="M9.5 9V6.5a2.5 2.5 0 0 1 5 0V9"/></svg>
+            </button>
+          </article>
+          <article class="mega-product-card mega-product-coming">
+            <div class="mega-product-image">
+              <svg class="speak-no-evil" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M16 13C8 8 3 14 5 21c1 4 4 6 7 6m20-14c8-5 13 1 11 8-1 4-4 6-7 6M14 17c1-7 19-7 20 0l2 12c1 9-6 15-12 15S11 38 12 29l2-12Z"/>
+                <path d="M18 22h.01M30 22h.01M16 31c5-4 11-4 16 0M12 35c3-4 6-6 9-6m15 6c-3-4-6-6-9-6M13 35l7 4m15-4-7 4"/>
+              </svg>
+            </div>
+            <div class="mega-product-name">Coming soon</div>
+          </article>
+        </div>
+      </div>`);
+  }
+
   const updateCart = () => {
     const quantity = getCartQuantity();
     const filled = quantity > 0;
@@ -46,12 +80,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelector('[data-add-cart]')?.addEventListener('click', (event) => {
+  document.querySelectorAll('[data-add-cart]').forEach((button) => button.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     const selector = event.currentTarget.parentElement.querySelector('.quantity-selector');
     const quantity = Number.parseInt(selector?.querySelector('[data-quantity-value]')?.textContent || '1', 10);
     localStorage.setItem(cartKey, String(quantity));
     window.location.href = 'cart.html';
-  });
+  }));
 
   document.querySelector('[data-remove-cart]')?.addEventListener('click', () => {
     localStorage.removeItem(cartKey);
