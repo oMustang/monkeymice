@@ -12,6 +12,15 @@ document.addEventListener('DOMContentLoaded', () => {
     AUD: { symbol: 'A$', flag: 'au', locale: 'en-AU', rate: 1.52 },
     JPY: { symbol: '¥', flag: 'jp', locale: 'ja-JP', rate: 147 }
   };
+  const flagSvgs = {
+    us: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#fff"/><g stroke="#b22234" stroke-width="3"><path d="M0 2h32M0 7h32M0 12h32M0 17h32M0 22h32M0 27h32M0 32h32"/></g><rect width="15" height="17" fill="#3c3b6e"/><g fill="#fff"><circle cx="3" cy="3" r="1"/><circle cx="8" cy="3" r="1"/><circle cx="13" cy="3" r="1"/><circle cx="5.5" cy="7" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="3" cy="11" r="1"/><circle cx="8" cy="11" r="1"/><circle cx="13" cy="11" r="1"/><circle cx="5.5" cy="15" r="1"/><circle cx="10.5" cy="15" r="1"/></g></svg>`,
+    eu: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#039"/><g fill="#fc0"><circle cx="16" cy="5.5" r="1.3"/><circle cx="21.3" cy="7" r="1.3"/><circle cx="25" cy="10.7" r="1.3"/><circle cx="26.5" cy="16" r="1.3"/><circle cx="25" cy="21.3" r="1.3"/><circle cx="21.3" cy="25" r="1.3"/><circle cx="16" cy="26.5" r="1.3"/><circle cx="10.7" cy="25" r="1.3"/><circle cx="7" cy="21.3" r="1.3"/><circle cx="5.5" cy="16" r="1.3"/><circle cx="7" cy="10.7" r="1.3"/><circle cx="10.7" cy="7" r="1.3"/></g></svg>`,
+    gb: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#012169"/><path stroke="#fff" stroke-width="7" d="m-2-2 36 36M34-2-2 34"/><path stroke="#c8102e" stroke-width="3" d="m-2-2 36 36M34-2-2 34"/><path stroke="#fff" stroke-width="10" d="M16 0v32M0 16h32"/><path stroke="#c8102e" stroke-width="5" d="M16 0v32M0 16h32"/></svg>`,
+    ca: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#fff"/><path fill="#d80621" d="M0 0h7v32H0zM25 0h7v32h-7zM16 5l2 5 3-1-1 4 3 2-4 2 1 5-4-2-4 2 1-5-4-2 3-2-1-4 3 1z"/></svg>`,
+    au: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#012169"/><path stroke="#fff" stroke-width="3" d="m0 0 15 12M15 0 0 12"/><path stroke="#c8102e" stroke-width="1.4" d="m0 0 15 12M15 0 0 12"/><path stroke="#fff" stroke-width="4" d="M7.5 0v12M0 6h15"/><path stroke="#c8102e" stroke-width="2" d="M7.5 0v12M0 6h15"/><g fill="#fff"><circle cx="22" cy="9" r="1.5"/><circle cx="26" cy="16" r="1.2"/><circle cx="20" cy="20" r="1.2"/><circle cx="25" cy="25" r="1.3"/><circle cx="12" cy="23" r="1.6"/></g></svg>`,
+    jp: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#fff"/><circle cx="16" cy="16" r="8" fill="#bc002d"/></svg>`
+  };
+  const flagDataUrl = (flag) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(flagSvgs[flag])}`;
   let selectedCurrency = currencies[localStorage.getItem(currencyKey)] ? localStorage.getItem(currencyKey) : 'USD';
   const getCartQuantity = () => Math.min(99, Math.max(0, Number.parseInt(localStorage.getItem(cartKey) || '0', 10) || 0));
   const formatMoney = (usdAmount, compact = false) => {
@@ -35,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const trigger = document.querySelector('[data-currency-trigger]');
     if (trigger) {
       const currency = currencies[selectedCurrency];
-      trigger.querySelector('[data-currency-flag]').src = `assets/flags/${currency.flag}.svg`;
+      trigger.querySelector('[data-currency-flag]').src = flagDataUrl(currency.flag);
       trigger.querySelector('[data-currency-label]').textContent = `${selectedCurrency} | ${currency.symbol}`;
     }
     document.querySelectorAll('[data-currency-option]').forEach((option) => {
@@ -51,14 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
     selector.className = 'currency-selector';
     selector.innerHTML = `
       <button class="currency-trigger" type="button" data-currency-trigger aria-label="Choose display currency" aria-haspopup="listbox" aria-expanded="false">
-        <img class="currency-flag" data-currency-flag src="assets/flags/us.svg" alt="">
+        <img class="currency-flag" data-currency-flag src="${flagDataUrl('us')}" alt="">
         <span data-currency-label></span>
         <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
       </button>
       <div class="currency-menu" role="listbox" aria-label="Display currency" hidden>
         ${Object.entries(currencies).map(([code, currency]) => `
           <button type="button" role="option" data-currency-option="${code}">
-            <img class="currency-flag" src="assets/flags/${currency.flag}.svg" alt="">
+            <img class="currency-flag" src="${flagDataUrl(currency.flag)}" alt="">
             <span>${code}</span><small>${currency.symbol}</small>
           </button>`).join('')}
         <p>Final total is confirmed at checkout.</p>
