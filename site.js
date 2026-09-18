@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartKey = 'monkeymice-cart';
   const currencyKey = 'monkeymice-currency';
   const currencyRatesKey = 'monkeymice-currency-rates';
+  const themeKey = 'monkeymice-theme';
   const currencies = {
     USD: { symbol: '$', flag: 'us', locale: 'en-US', rate: 1 },
     EUR: { symbol: '€', flag: 'eu', locale: 'de-DE', rate: 0.86 },
@@ -125,7 +126,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const setupThemeToggle = () => {
+    const actions = document.querySelector('.nav-actions');
+    if (!actions) return;
+    const toggle = document.createElement('button');
+    toggle.className = 'theme-toggle icon-link';
+    toggle.type = 'button';
+    toggle.innerHTML = `
+      <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+      </svg>
+      <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/>
+      </svg>`;
+    const applyTheme = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem(themeKey, theme);
+      const nextTheme = theme === 'dark' ? 'light' : 'dark';
+      toggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+      toggle.title = `Switch to ${nextTheme} mode`;
+    };
+    const selectedTheme = localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light';
+    applyTheme(selectedTheme);
+    const currencySelector = actions.querySelector('.currency-selector');
+    if (currencySelector) currencySelector.insertAdjacentElement('afterend', toggle);
+    else actions.prepend(toggle);
+    toggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  };
+
   setupCurrencySelector();
+  setupThemeToggle();
   refreshCurrencyRates();
 
   const productLink = nav?.querySelector('[data-products-trigger]');
