@@ -279,6 +279,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const gallerySlider = document.querySelector('[data-gallery-slider]');
+  if (gallerySlider) {
+    const track = gallerySlider.querySelector('.gallery-track');
+    const slides = Array.from(gallerySlider.querySelectorAll('.gallery-slide'));
+    const controls = Array.from(gallerySlider.querySelectorAll('.gallery-controls button'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeSlide = 0;
+    let galleryTimer;
+
+    const showSlide = (index) => {
+      activeSlide = (index + slides.length) % slides.length;
+      track.style.transform = `translate3d(-${activeSlide * 100}%,0,0)`;
+      controls.forEach((control, controlIndex) => {
+        const active = controlIndex === activeSlide;
+        control.classList.toggle('active', active);
+        control.setAttribute('aria-selected', String(active));
+      });
+    };
+    const stopGallery = () => window.clearInterval(galleryTimer);
+    const startGallery = () => {
+      stopGallery();
+      if (!reduceMotion) galleryTimer = window.setInterval(() => showSlide(activeSlide + 1), 4500);
+    };
+
+    controls.forEach((control, index) => {
+      control.addEventListener('click', () => {
+        showSlide(index);
+        startGallery();
+      });
+    });
+    gallerySlider.addEventListener('mouseenter', stopGallery);
+    gallerySlider.addEventListener('mouseleave', startGallery);
+    gallerySlider.addEventListener('focusin', stopGallery);
+    gallerySlider.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        if (!gallerySlider.contains(document.activeElement)) startGallery();
+      }, 0);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopGallery();
+      else startGallery();
+    });
+    showSlide(0);
+    startGallery();
+  }
+
   document.querySelectorAll('[data-add-cart]').forEach((button) => button.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopPropagation();
