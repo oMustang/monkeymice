@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
         openImageLightbox({
           src: image?.currentSrc || image?.src,
           alt: image?.alt || `Gallery photo ${photoNumber}`,
-          number: `${photoNumber} / 5`
+          number: `gallery_slideshow_${photoNumber}`
         });
       });
     });
