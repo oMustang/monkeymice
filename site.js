@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(imageLightbox);
       imageLightbox.querySelector('.lightbox-close').addEventListener('click', () => imageLightbox.close());
       imageLightbox.addEventListener('click', (event) => {
-        if (event.target === imageLightbox) imageLightbox.close();
+        if (!event.target.closest('.lightbox-stage img, .lightbox-placeholder')) imageLightbox.close();
       });
     }
     const stage = imageLightbox.querySelector('.lightbox-stage');
@@ -319,54 +319,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const gallerySlider = document.querySelector('[data-gallery-slider]');
   if (gallerySlider) {
     const track = gallerySlider.querySelector('.gallery-track');
+    const originalGroup = gallerySlider.querySelector('.gallery-film-group');
+    const repeatedGroup = originalGroup.cloneNode(true);
+    repeatedGroup.setAttribute('aria-hidden', 'true');
+    repeatedGroup.querySelectorAll('button').forEach((button) => { button.tabIndex = -1; });
+    track.appendChild(repeatedGroup);
     const slides = Array.from(gallerySlider.querySelectorAll('.gallery-slide'));
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let activeSlide = 0;
-    let galleryTimer;
-    let galleryStopped = false;
-
-    const showSlide = (index) => {
-      activeSlide = (index + slides.length) % slides.length;
-      track.style.transform = `translate3d(-${activeSlide * 100}%,0,0)`;
-      slides.forEach((slide, slideIndex) => {
-        const active = slideIndex === activeSlide;
-        slide.classList.toggle('active', active);
-        slide.tabIndex = active ? 0 : -1;
-        slide.setAttribute('aria-hidden', String(!active));
-      });
-    };
-    const stopGallery = () => window.clearInterval(galleryTimer);
-    const startGallery = () => {
-      stopGallery();
-      if (!reduceMotion && !galleryStopped) galleryTimer = window.setInterval(() => showSlide(activeSlide + 1), 4500);
-    };
-
     slides.forEach((slide, index) => {
       slide.addEventListener('click', () => {
-        galleryStopped = true;
-        stopGallery();
+        gallerySlider.classList.add('paused');
         const image = slide.querySelector('img');
+        const photoNumber = (index % 5) + 1;
         openImageLightbox({
           src: image?.currentSrc || image?.src,
-          alt: image?.alt || `Gallery photo ${index + 1}`,
-          number: `${index + 1} / ${slides.length}`
+          alt: image?.alt || `Gallery photo ${photoNumber}`,
+          number: `${photoNumber} / 5`
         });
       });
     });
-    gallerySlider.addEventListener('mouseenter', stopGallery);
-    gallerySlider.addEventListener('mouseleave', startGallery);
-    gallerySlider.addEventListener('focusin', stopGallery);
-    gallerySlider.addEventListener('focusout', () => {
-      window.setTimeout(() => {
-        if (!gallerySlider.contains(document.activeElement)) startGallery();
-      }, 0);
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopGallery();
-      else startGallery();
-    });
-    showSlide(0);
-    startGallery();
   }
 
   document.querySelectorAll('[data-add-cart]').forEach((button) => button.addEventListener('click', (event) => {
