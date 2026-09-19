@@ -1,8 +1,6 @@
 # Marmoset / monkeymice.net
 
-Custom-coded static storefront for a sub-26g fingertip mouse launching at $99.
-
-The current direction is intentionally sparse: an empty home hero reserved for a future interactive 3D render, restrained typography, hairline dividers, and component-level accordion details.
+Custom-coded static storefront for monkeymice.
 
 ## Pages
 
