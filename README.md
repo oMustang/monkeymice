@@ -14,7 +14,7 @@ The current direction is intentionally sparse: an empty home hero reserved for a
 - `faq.html` — shipping, returns, issue coverage, and hardware FAQ
 - `support.html` — Discord and email support placeholders
 - `socials.html` — social placeholders and Shopify-ready launch form
-- `terms.html` — draft U.S.-focused sales, warranty, returns, shipping, and privacy terms
+- `terms.html` — plain-language product, shipping, and seven-day return information
 
 ## Deployment
 
