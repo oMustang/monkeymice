@@ -6,7 +6,7 @@ The current direction is intentionally sparse: an empty home hero reserved for a
 
 ## Pages
 
-- `index.html` — blank interactive hero reservation and minimal product story
+- `index.html` — blank interactive hero reservation and Italy/America team section
 - Header product dropdown — product selection without a separate catalog page
 - `marmoset.html` — Marmoset product gallery and Shopify Buy Button placeholder
 - `account.html` — Shopify customer-list signup placeholder
@@ -14,6 +14,7 @@ The current direction is intentionally sparse: an empty home hero reserved for a
 - `faq.html` — shipping, returns, issue coverage, and hardware FAQ
 - `support.html` — Discord and email support placeholders
 - `socials.html` — social placeholders and Shopify-ready launch form
+- `terms.html` — draft U.S.-focused sales, warranty, returns, shipping, and privacy terms
 
 ## Deployment
 
