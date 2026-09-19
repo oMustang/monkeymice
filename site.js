@@ -279,34 +279,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  let imageLightbox;
+  const openImageLightbox = ({ src, alt = '', number = '' }) => {
+    if (!imageLightbox) {
+      imageLightbox = document.createElement('dialog');
+      imageLightbox.className = 'image-lightbox';
+      imageLightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close enlarged image">×</button><div class="lightbox-stage"></div>';
+      document.body.appendChild(imageLightbox);
+      imageLightbox.querySelector('.lightbox-close').addEventListener('click', () => imageLightbox.close());
+      imageLightbox.addEventListener('click', (event) => {
+        if (event.target === imageLightbox) imageLightbox.close();
+      });
+    }
+    const stage = imageLightbox.querySelector('.lightbox-stage');
+    stage.replaceChildren();
+    if (src) {
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = alt;
+      stage.appendChild(image);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'lightbox-placeholder';
+      if (number) {
+        const label = document.createElement('span');
+        label.textContent = number;
+        placeholder.appendChild(label);
+      }
+      stage.appendChild(placeholder);
+    }
+    imageLightbox.showModal();
+  };
+
+  document.querySelector('[data-product-zoom]')?.addEventListener('click', () => {
+    if (!productMainImage) return;
+    openImageLightbox({ src: productMainImage.currentSrc || productMainImage.src, alt: productMainImage.alt });
+  });
+
   const gallerySlider = document.querySelector('[data-gallery-slider]');
   if (gallerySlider) {
     const track = gallerySlider.querySelector('.gallery-track');
     const slides = Array.from(gallerySlider.querySelectorAll('.gallery-slide'));
-    const controls = Array.from(gallerySlider.querySelectorAll('.gallery-controls button'));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let activeSlide = 0;
     let galleryTimer;
+    let galleryStopped = false;
 
     const showSlide = (index) => {
       activeSlide = (index + slides.length) % slides.length;
       track.style.transform = `translate3d(-${activeSlide * 100}%,0,0)`;
-      controls.forEach((control, controlIndex) => {
-        const active = controlIndex === activeSlide;
-        control.classList.toggle('active', active);
-        control.setAttribute('aria-selected', String(active));
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === activeSlide;
+        slide.classList.toggle('active', active);
+        slide.tabIndex = active ? 0 : -1;
+        slide.setAttribute('aria-hidden', String(!active));
       });
     };
     const stopGallery = () => window.clearInterval(galleryTimer);
     const startGallery = () => {
       stopGallery();
-      if (!reduceMotion) galleryTimer = window.setInterval(() => showSlide(activeSlide + 1), 4500);
+      if (!reduceMotion && !galleryStopped) galleryTimer = window.setInterval(() => showSlide(activeSlide + 1), 4500);
     };
 
-    controls.forEach((control, index) => {
-      control.addEventListener('click', () => {
-        showSlide(index);
-        startGallery();
+    slides.forEach((slide, index) => {
+      slide.addEventListener('click', () => {
+        galleryStopped = true;
+        stopGallery();
+        const image = slide.querySelector('img');
+        openImageLightbox({
+          src: image?.currentSrc || image?.src,
+          alt: image?.alt || `Gallery photo ${index + 1}`,
+          number: `${index + 1} / ${slides.length}`
+        });
       });
     });
     gallerySlider.addEventListener('mouseenter', stopGallery);
