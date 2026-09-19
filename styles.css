@@ -191,16 +191,19 @@ body{padding-bottom:var(--footer)}
 .development-gallery h2,.origin-section h1{margin:0;font-size:30px;font-weight:500;line-height:1.15;letter-spacing:-.04em}
 .development-gallery h2{text-align:center}
 .gallery-slider{margin-top:42px}
-.gallery-viewport{overflow:hidden;background:var(--media-bg);isolation:isolate}
-.gallery-track{display:flex;transition:transform .58s cubic-bezier(.22,.61,.36,1);will-change:transform}
-.gallery-slide{position:relative;flex:0 0 100%;aspect-ratio:16/7;padding:0;border:0;background:var(--media-bg);overflow:hidden}
+.gallery-viewport{overflow:hidden;isolation:isolate;padding-left:24px}
+.gallery-track{display:flex;width:max-content;will-change:transform;animation:gallery-film-roll 105s linear infinite}
+.gallery-film-group{display:flex;gap:24px;padding-right:24px}
+.gallery-slider.paused .gallery-track{animation-play-state:paused}
+.gallery-slide{position:relative;flex:0 0 clamp(560px,62vw,814px);aspect-ratio:16/9;padding:0;border:0;background:var(--media-bg);overflow:hidden}
 .gallery-slide>span{position:absolute;left:28px;bottom:24px;padding:7px 10px;border-radius:18px;background:rgba(10,10,13,.76);color:#fff;font-size:12px;letter-spacing:.04em}
 .gallery-slide img{width:100%;height:100%;object-fit:cover}
-.gallery-slide.active>span{background:#165dff}
+@keyframes gallery-film-roll{to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.gallery-track{animation-play-state:paused}}
 
 .image-lightbox{width:calc(100vw - 40px);max-width:none;height:calc(100svh - 40px);max-height:none;margin:auto;padding:48px;border:0;background:rgba(10,10,13,.98);color:#fff;overflow:hidden}
 .image-lightbox::backdrop{background:rgba(0,0,0,.78)}
-.image-lightbox .lightbox-close{position:absolute;z-index:2;top:16px;right:18px;width:36px;height:36px;margin:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:transparent;color:#fff;font-size:24px;line-height:1}
+.image-lightbox .lightbox-close{position:absolute;z-index:2;top:14px;right:20px;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#fff;font-size:30px;font-weight:300;line-height:1}
 .lightbox-stage{width:100%;height:100%;display:grid;place-items:center}
 .lightbox-stage img{max-width:100%;max-height:100%;object-fit:contain;background:var(--media-bg)}
 .lightbox-placeholder{position:relative;width:min(1400px,100%);aspect-ratio:16/9;background:var(--media-bg)}
@@ -219,5 +222,5 @@ body{padding-bottom:var(--footer)}
 .legal-page>header{padding-bottom:30px;border-bottom:1px solid var(--line)}
 .legal-page h1{margin:0;font-size:34px;font-weight:500;letter-spacing:-.035em}.legal-page .effective-date{margin:12px 0 0;color:var(--muted);font-size:13px}
 .legal-section{padding:32px 0;border-bottom:1px solid var(--line)}.legal-section h2{margin:0 0 16px;font-size:20px;font-weight:500}.legal-section p,.legal-section li{color:var(--muted);font-size:15px;line-height:1.65}.legal-section p{margin:0 0 14px}.legal-section p:last-child{margin-bottom:0}.legal-section ul{margin:0;padding-left:20px}.legal-section a{text-decoration:underline;text-underline-offset:3px}.legal-placeholder{color:var(--ink);font-weight:500}
-@media(max-width:800px){.development-gallery{margin-top:76px;padding-top:32px}.gallery-slide{aspect-ratio:4/3}.gallery-slide>span{left:16px;bottom:14px}.image-lightbox{width:100vw;height:100svh;padding:48px 12px 18px}.origin-section{width:calc(100% - 36px);padding:64px 0 82px}.origin-list{gap:36px;margin-top:36px}.origin-row{grid-template-columns:minmax(0,1.8fr) minmax(110px,.8fr);gap:18px}.legal-page{padding-top:48px}}
+@media(max-width:800px){.development-gallery{margin-top:76px;padding-top:32px}.gallery-viewport{padding-left:14px}.gallery-film-group{gap:14px;padding-right:14px}.gallery-slide{flex-basis:82vw;aspect-ratio:4/3}.gallery-slide>span{left:16px;bottom:14px}.image-lightbox{width:100vw;height:100svh;padding:48px 12px 18px}.origin-section{width:calc(100% - 36px);padding:64px 0 82px}.origin-list{gap:36px;margin-top:36px}.origin-row{grid-template-columns:minmax(0,1.8fr) minmax(110px,.8fr);gap:18px}.legal-page{padding-top:48px}}
 @media(max-width:520px){.origin-row{grid-template-columns:1fr}.origin-info{padding:0 4px}}
