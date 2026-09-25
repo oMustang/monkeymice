@@ -184,6 +184,8 @@ body{padding-bottom:var(--footer)}
 /* Product media stays on a fixed neutral canvas and never blends with the page theme. */
 :root[data-theme] img,:root[data-theme] video,:root[data-theme] picture,:root[data-theme] canvas{filter:none!important;mix-blend-mode:normal!important;forced-color-adjust:none}
 .product-detail-image,.product-thumbnails button,.mega-product-image,.catalog-card-image,.product-visual,.product-row-image,.gallery-row img,.cart-filled article img{background:var(--media-bg)!important;isolation:isolate}
+/* The 26g labels sit on fixed light product media in either theme. */
+:root[data-theme="dark"] .catalog-weight,:root[data-theme="dark"] .mega-product-image>span{color:#383a38}
 @media(max-width:420px){.brand span{display:none}.nav-actions{gap:7px}}
 
 /* Product gallery and resource links */
@@ -194,7 +196,6 @@ body{padding-bottom:var(--footer)}
 .gallery-viewport{overflow:hidden;isolation:isolate;padding-left:24px}
 .gallery-track{display:flex;width:max-content;will-change:transform;animation:gallery-film-roll 105s linear infinite}
 .gallery-film-group{display:flex;gap:24px;padding-right:24px}
-.gallery-slider.paused .gallery-track{animation-play-state:paused}
 .gallery-slide{position:relative;flex:0 0 clamp(560px,62vw,814px);aspect-ratio:16/9;padding:0;border:0;background:var(--media-bg);overflow:hidden}
 .gallery-slide>span{position:absolute;left:28px;bottom:24px;padding:7px 10px;border-radius:18px;background:rgba(10,10,13,.76);color:#fff;font-size:12px;letter-spacing:.04em}
 .gallery-slide img{width:100%;height:100%;object-fit:cover}
