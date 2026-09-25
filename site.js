@@ -327,7 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = Array.from(gallerySlider.querySelectorAll('.gallery-slide'));
     slides.forEach((slide, index) => {
       slide.addEventListener('click', () => {
-        gallerySlider.classList.add('paused');
         const image = slide.querySelector('img');
         const photoNumber = (index % 5) + 1;
         openImageLightbox({
