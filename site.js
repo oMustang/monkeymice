@@ -185,8 +185,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </article>
           <article class="mega-product-card mega-product-coming">
             <div class="mega-product-image">
-              <svg class="see-no-evil" viewBox="0 0 64 40" aria-hidden="true">
-                <path d="M5 29C7.5 25.8 11.2 23.5 16.2 20.2C23.5 15.3 31.7 11.3 40.5 10.2C50.4 9 58.2 14.9 61 24.3C62.5 29.1 59.8 31.5 55.2 31.5H11.2C7.6 31.5 5 30.7 5 29Z"/>
+              <svg class="see-no-evil" viewBox="0 0 48 68" aria-hidden="true">
+                <path d="M24 4C14.5 4 8 9.2 7 17C6.2 24 9.8 31 10.6 37C11.2 42 8.2 47 9 53C10.1 60.4 16.2 64 24 64S37.9 60.4 39 53C39.8 47 36.8 42 37.4 37C38.2 31 41.8 24 41 17C40 9.2 33.5 4 24 4Z"/>
               </svg>
             </div>
             <div class="mega-product-name">Coming soon</div>
